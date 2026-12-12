@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Cache Components ainda não é totalmente suportado no Cloudflare
+  // https://github.com/opennextjs/opennextjs-cloudflare/pull/1318
 };
 
 export default nextConfig;
