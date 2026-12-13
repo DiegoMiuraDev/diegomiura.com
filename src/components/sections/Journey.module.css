@@ -1,0 +1,140 @@
+/*
+ * --when: width of the dates column; --gap: gutter the rail runs through.
+ * Phones collapse to a single column with the rail on the left edge.
+ */
+.timeline {
+  --when: 0rem;
+  --gap: 2.25rem;
+  --pad-y: 1.75rem;
+  position: relative;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.rail {
+  position: absolute;
+  top: calc(var(--pad-y) + 0.6rem);
+  bottom: calc(var(--pad-y) + 0.6rem);
+  left: calc(var(--when) + var(--gap) / 2);
+  width: 2px;
+  border-radius: 1px;
+  background: rgba(29, 29, 31, 0.1);
+  translate: -50% 0;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ink);
+  transform-origin: top;
+}
+
+.list {
+  display: grid;
+}
+
+.entry {
+  position: relative;
+  display: grid;
+  gap: 0.85rem;
+  padding: var(--pad-y) 0 var(--pad-y) var(--gap);
+}
+
+.dot {
+  position: absolute;
+  top: calc(var(--pad-y) + 0.35rem);
+  left: calc(var(--when) + var(--gap) / 2);
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  box-shadow:
+    0 0 0 2px var(--ink),
+    0 0 0 6px var(--bg);
+  translate: -50% 0;
+}
+
+.when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.years {
+  color: var(--ink);
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.kind {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.6rem;
+  padding: 0.15rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(29, 29, 31, 0.06);
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+
+.title {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.role {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+}
+
+.bullets {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+}
+
+.bullet {
+  position: relative;
+  padding-left: 1rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.bullet::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 0.4rem;
+  height: 1px;
+  background: var(--faint);
+}
+
+@media (min-width: 860px) {
+  .timeline {
+    --when: 15rem;
+    --gap: 4.5rem;
+    --pad-y: 2.25rem;
+  }
+
+  .entry {
+    grid-template-columns: var(--when) 1fr;
+    column-gap: var(--gap);
+    padding-left: 0;
+  }
+
+  .when {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,60 @@
+/*
+ * The parent sets --lh to its line-height. The slot is exactly one line tall
+ * and top-aligned, so absolutely positioned words share the line's baseline.
+ */
+.root {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+}
+
+.slot,
+.static {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  height: calc(var(--lh, 1.1) * 1em);
+  white-space: nowrap;
+}
+
+.word {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  will-change: transform, opacity, filter;
+}
+
+.measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: max-content;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.measure > span {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* Narrow screens: the word gets its own centered line, so swaps never re-wrap. */
+@media (max-width: 480px) {
+  .root {
+    display: block;
+  }
+
+  .slot,
+  .static {
+    display: block;
+    margin-inline: auto;
+  }
+
+  .static {
+    width: max-content;
+  }
+}

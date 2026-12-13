@@ -1,0 +1,169 @@
+/*
+ * Sized entirely by the consumer's width. `cqw` keeps shadows and rim light
+ * proportional from a 320px echo to the 660px hero orb.
+ */
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+.intro,
+.follow,
+.float {
+  position: absolute;
+  inset: 0;
+}
+
+.intro {
+  will-change: transform, opacity;
+}
+
+/* Cool studio air around the object — not a wash, it is centered on the stage. */
+.haze {
+  position: absolute;
+  inset: -50% -70%;
+  background:
+    radial-gradient(30% 34% at 50% 50%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 72%),
+    radial-gradient(22% 30% at 31% 60%, rgba(172, 194, 226, 0.4), rgba(172, 194, 226, 0) 70%),
+    radial-gradient(22% 30% at 70% 40%, rgba(192, 210, 236, 0.46), rgba(192, 210, 236, 0) 70%),
+    radial-gradient(18% 16% at 52% 24%, rgba(0, 113, 227, 0.07), rgba(0, 113, 227, 0) 70%);
+  will-change: transform;
+}
+
+/* Contact shadow on the stage floor. */
+.floor {
+  position: absolute;
+  left: 50%;
+  top: 97%;
+  width: 72%;
+  height: 11%;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(20, 34, 62, 0.3),
+    rgba(20, 34, 62, 0.1) 55%,
+    rgba(20, 34, 62, 0) 100%
+  );
+  filter: blur(1.4cqw);
+  will-change: transform, opacity;
+}
+
+.shadow {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  box-shadow:
+    0 9cqw 18cqw -6cqw rgba(20, 40, 80, 0.36),
+    0 4cqw 8cqw -5cqw rgba(20, 40, 80, 0.26);
+}
+
+/* Squash wrapper — the glass and its edge ring deform together. */
+.sphere {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+/* Cool silver body (not white), so the specular can read on top of it. The
+ * first layer is the caustic: light focused through the ball onto its far side. */
+.glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  clip-path: circle(50% at 50% 50%);
+  background:
+    radial-gradient(34% 15% at 60% 88%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 100%),
+    radial-gradient(
+      115% 115% at 30% 22%,
+      #fbfcfe 0%,
+      #eef2f8 16%,
+      #dbe3ef 40%,
+      #c2cee1 64%,
+      #a2b2cb 84%,
+      #bfcbdf 100%
+    );
+}
+
+/* Fresnel: bright inner hairline + faint cool outline so the top edge doesn't dissolve into the haze. */
+.edge {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.75),
+    0 0 0 1px rgba(104, 126, 166, 0.16);
+}
+
+/* Light pools that orbit inside the glass. Radial (not conic) = no center seam, no blur filter. */
+.swirl,
+.swirlAlt {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.swirl {
+  background:
+    radial-gradient(30% 24% at 27% 68%, rgba(160, 188, 232, 0.72), rgba(160, 188, 232, 0) 100%),
+    radial-gradient(26% 22% at 74% 30%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0) 100%),
+    radial-gradient(22% 20% at 64% 80%, rgba(204, 221, 246, 0.85), rgba(204, 221, 246, 0) 100%);
+}
+
+.swirlAlt {
+  background:
+    radial-gradient(24% 30% at 72% 60%, rgba(132, 164, 216, 0.4), rgba(132, 164, 216, 0) 100%),
+    radial-gradient(28% 20% at 34% 36%, rgba(238, 244, 252, 0.9), rgba(238, 244, 252, 0) 100%),
+    radial-gradient(18% 16% at 48% 86%, rgba(0, 113, 227, 0.16), rgba(0, 113, 227, 0) 100%);
+}
+
+/* Glass edge: hairline, refracted caustic along the bottom, fill top-left, core shadow bottom-right. */
+.rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+    inset 0 -4cqw 7cqw -3.4cqw rgba(255, 255, 255, 0.95),
+    inset 4.5cqw 6cqw 12cqw -6cqw rgba(255, 255, 255, 0.9),
+    inset -7.5cqw -9cqw 16cqw -7cqw rgba(56, 88, 142, 0.42);
+}
+
+.light {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+/* Softbox reflection + a sharp glint inside it. */
+.spec,
+.glint {
+  position: absolute;
+  border-radius: 50%;
+  rotate: -28deg;
+}
+
+.spec {
+  left: 16%;
+  top: 9%;
+  width: 40%;
+  height: 25%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 255, 255, 1),
+    rgba(255, 255, 255, 0.82) 38%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.glint {
+  left: 29%;
+  top: 16.5%;
+  width: 10%;
+  height: 5%;
+  background: radial-gradient(closest-side, #ffffff, rgba(255, 255, 255, 0));
+}

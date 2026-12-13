@@ -1,0 +1,213 @@
+.section {
+  position: relative;
+  padding-block: calc(var(--section-y) * 0.35);
+}
+
+/* Dark stage with a key light from above — the page's one "Pro" moment. */
+.panel {
+  position: relative;
+  margin-inline: clamp(8px, 1.6vw, 24px);
+  padding-block: clamp(72px, 10vw, 136px);
+  overflow: hidden;
+  border-radius: clamp(28px, 3vw, 44px);
+  color: #f5f5f7;
+  background:
+    radial-gradient(70% 55% at 50% -6%, rgba(41, 151, 255, 0.2) 0%, rgba(41, 151, 255, 0) 62%),
+    radial-gradient(50% 40% at 88% 108%, rgba(120, 150, 200, 0.12), rgba(120, 150, 200, 0) 70%),
+    linear-gradient(180deg, #0b0d12 0%, #000000 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 40px 100px -50px rgba(0, 0, 0, 0.5);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+.eyebrow {
+  color: #86868b;
+}
+
+.title {
+  color: #f5f5f7;
+}
+
+.lead {
+  color: #a1a1a6;
+}
+
+.handle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-pill);
+  background: #2c2c2e;
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.16);
+  color: #f5f5f7;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: background 0.3s var(--ease-apple);
+}
+
+.handle:hover {
+  background: #3a3a3c;
+}
+
+.handle svg {
+  width: 1.05em;
+  height: 1.05em;
+}
+
+.handle:focus-visible {
+  outline-color: var(--link-dark);
+}
+
+.graph {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: clamp(20px, 2vw, 28px);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.graphMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.25rem;
+  color: #a1a1a6;
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+}
+
+.graphMeta strong {
+  color: #f5f5f7;
+  font-weight: 600;
+}
+
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8125rem;
+}
+
+.legend i {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 3px;
+}
+
+.cells {
+  display: grid;
+  grid-template-rows: repeat(7, auto);
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: clamp(2px, 0.32vw, 4px);
+}
+
+.cells i {
+  aspect-ratio: 1;
+  border-radius: clamp(2px, 0.25vw, 3px);
+}
+
+.graph [data-level="0"] {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.graph [data-level="1"] {
+  background: rgba(41, 151, 255, 0.24);
+}
+
+.graph [data-level="2"] {
+  background: rgba(41, 151, 255, 0.45);
+}
+
+.graph [data-level="3"] {
+  background: rgba(41, 151, 255, 0.72);
+}
+
+.graph [data-level="4"] {
+  background: #2997ff;
+  box-shadow: 0 0 10px rgba(41, 151, 255, 0.45);
+}
+
+.repos {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.repo {
+  display: grid;
+  gap: 0.55rem;
+  padding: 1.4rem 1.5rem;
+  border-radius: clamp(18px, 1.8vw, 24px);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+  transition: background 0.3s var(--ease-apple);
+}
+
+.repo:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #f5f5f7;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.name svg {
+  width: 1.1em;
+  height: 1.1em;
+  color: #86868b;
+}
+
+.description {
+  color: #a1a1a6;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #86868b;
+  font-size: 0.8125rem;
+}
+
+.lang i {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+}
+
+@media (min-width: 800px) {
+  .repos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Phones: last ~22 weeks only, so cells stay legible. */
+@media (max-width: 640px) {
+  .cells i:nth-child(-n + 210) {
+    display: none;
+  }
+}

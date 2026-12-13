@@ -1,0 +1,85 @@
+.lead {
+  max-width: 42rem;
+}
+
+.marquee {
+  position: relative;
+  display: flex;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin-top: clamp(2rem, 4vw, 3.25rem);
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
+.track {
+  display: flex;
+  flex: none;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  padding-block: 0.35rem;
+  animation: clients-scroll 42s linear infinite;
+}
+
+.marquee:hover .track {
+  animation-play-state: paused;
+}
+
+.item {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: clamp(9.5rem, 16vw, 12.5rem);
+  height: 4.75rem;
+  padding: 0 1.25rem;
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-tile);
+}
+
+.logo {
+  width: auto;
+  max-width: 100%;
+  height: 1.65rem;
+  object-fit: contain;
+  opacity: 0.88;
+  transition: opacity 0.3s var(--ease-out);
+}
+
+.item:hover .logo {
+  opacity: 1;
+}
+
+@keyframes clients-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - clamp(1rem, 2vw, 1.5rem)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: min(var(--wide), 100%);
+    margin-inline: auto;
+    padding-inline: var(--pad);
+    mask-image: none;
+  }
+
+  .track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .track[aria-hidden] {
+    display: none;
+  }
+}

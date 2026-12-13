@@ -1,0 +1,128 @@
+/*
+ * Product stage: the orb is the "device", centered behind the type. The
+ * section never clips — its haze and floor shadow fade into the next section.
+ */
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: clamp(6rem, 13vh, 8.5rem) var(--pad) clamp(4.5rem, 11vh, 7rem);
+  text-align: center;
+}
+
+.orb {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 47%;
+  width: min(64vw, 640px, 72svh);
+  translate: -50% -50%;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 1100px);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.95rem 0.35rem 0.4rem;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-edge), 0 6px 18px -8px rgba(18, 38, 74, 0.2);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.chipMark {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* Graphite type with a single sheen pass driven by --sheen (see Hero.tsx). */
+.brand {
+  --sheen: 100%;
+  margin-top: clamp(1rem, 2.4vh, 1.5rem);
+  padding: 0 0.05em 0.06em;
+  font-size: clamp(3.4rem, min(12.4vw, 19svh), 10rem);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 0.95;
+  background-image:
+    linear-gradient(
+      105deg,
+      rgba(255, 255, 255, 0) 40%,
+      rgba(214, 226, 244, 0.95) 50%,
+      rgba(255, 255, 255, 0) 60%
+    ),
+    linear-gradient(180deg, #1d1d1f 0%, #1d1d1f 42%, #50515a 100%);
+  background-size: 300% 100%, 100% 100%;
+  background-position: var(--sheen) 0, 0 0;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.headline {
+  --lh: 1.1;
+  margin-top: clamp(0.85rem, 2.2vh, 1.4rem);
+  color: var(--ink);
+  font-size: clamp(1.6rem, 4.3vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: var(--lh);
+  white-space: nowrap;
+}
+
+/* --muted (not --muted-2): this sits on the orb's silver, not on white. */
+.lead {
+  color: var(--muted);
+}
+
+.word {
+  color: var(--ink);
+}
+
+.support {
+  margin-top: 1.25rem;
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.55vw, 1.25rem);
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.75rem;
+  margin-top: clamp(1.5rem, 4vh, 2.25rem);
+}
+
+/* Dock sits at the bottom on phones: reserve its height below the CTAs. */
+@media (max-width: 720px) {
+  .hero {
+    padding-top: clamp(3.5rem, 10vh, 5rem);
+    padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+  }
+
+  .orb {
+    top: 44%;
+    width: min(108vw, 560px);
+  }
+}
