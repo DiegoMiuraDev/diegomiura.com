@@ -24,7 +24,6 @@
   transition: box-shadow 0.5s var(--ease-apple);
 }
 
-/* Denser glass once content scrolls underneath. */
 .bar::before {
   content: "";
   position: absolute;
@@ -109,7 +108,6 @@
   box-shadow: inset 0 0 0 0.5px rgba(29, 29, 31, 0.05);
 }
 
-/* Segmented control: gray track, raised white lens on the active flag. */
 .lang {
   justify-self: end;
   display: inline-flex;
@@ -175,7 +173,6 @@
   }
 }
 
-/* Thumb reach: the dock moves to the bottom, sections scroll horizontally. */
 @media (max-width: 720px) {
   .bar {
     top: auto;

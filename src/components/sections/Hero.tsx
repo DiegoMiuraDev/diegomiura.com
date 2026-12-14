@@ -1,8 +1,8 @@
 import { useLocale } from "../../i18n/LocaleContext";
 import { t } from "../../i18n/copy";
 import { ease, gsap, useIntro, useMotion } from "../../motion";
+import { Character } from "../Character";
 import { Icon } from "../Icon";
-import { Orb } from "../Orb";
 import { WordSwap } from "../WordSwap";
 import styles from "./Hero.module.css";
 
@@ -12,52 +12,56 @@ export function Hero() {
   const lead = t(c.hero.lead, locale);
   const spoken = `${lead} ${words.map((word) => word.replace(/\.$/, "")).join(", ")}.`;
 
-  const contentRef = useIntro<HTMLDivElement>({ delay: 0.25 });
+  const contentRef = useIntro<HTMLDivElement>({ delay: 0.2 });
 
-  /* One pass of light across the name, like a sheen on brushed metal. */
   const brandRef = useMotion<HTMLHeadingElement>((el, { reduce }) => {
     if (reduce) return;
     gsap.fromTo(
       el,
       { "--sheen": "100%" },
-      { "--sheen": "0%", duration: 2.6, delay: 1.1, ease: ease.inOut },
+      { "--sheen": "0%", duration: 2.4, delay: 0.9, ease: ease.inOut },
     );
   });
 
   return (
     <section id="top" className={styles.hero}>
-      <Orb className={styles.orb} interactive parallax delay={0.1} />
+      <div className={styles.grid}>
+        <div className={styles.content} ref={contentRef}>
+          <p className={styles.chip} data-intro>
+            <span className={`orb-mark ${styles.chipMark}`} aria-hidden />
+            {t(c.hero.eyebrow, locale)}
+          </p>
 
-      <div className={styles.content} ref={contentRef}>
-        <p className={styles.chip} data-intro>
-          <span className={`orb-mark ${styles.chipMark}`} aria-hidden />
-          {t(c.hero.eyebrow, locale)}
-        </p>
+          <h1 className={styles.brand} ref={brandRef} data-intro="lead">
+            {t(c.hero.brand, locale)}
+          </h1>
 
-        <h1 className={styles.brand} ref={brandRef} data-intro="lead">
-          {t(c.hero.brand, locale)}
-        </h1>
+          <p className={styles.headline} data-intro>
+            <span className="sr-only">{spoken}</span>
+            <span aria-hidden>
+              <span className={styles.lead}>{lead}</span>{" "}
+              <WordSwap key={locale} words={words} className={styles.word} />
+            </span>
+          </p>
 
-        <p className={styles.headline} data-intro>
-          <span className="sr-only">{spoken}</span>
-          <span aria-hidden>
-            <span className={styles.lead}>{lead}</span>{" "}
-            <WordSwap key={locale} words={words} className={styles.word} />
-          </span>
-        </p>
+          <p className={styles.support} data-intro>
+            {t(c.hero.support, locale)}
+          </p>
 
-        <p className={styles.support} data-intro>
-          {t(c.hero.support, locale)}
-        </p>
+          <div className={styles.actions} data-intro>
+            <a className="btn-primary" href="#projects">
+              {t(c.hero.ctaPrimary, locale)}
+            </a>
+            <a className="btn-link" href="#contact">
+              {t(c.hero.ctaSecondary, locale)}
+              <Icon name="chevron" />
+            </a>
+          </div>
+        </div>
 
-        <div className={styles.actions} data-intro>
-          <a className="btn-primary" href="#projects">
-            {t(c.hero.ctaPrimary, locale)}
-          </a>
-          <a className="btn-link" href="#contact">
-            {t(c.hero.ctaSecondary, locale)}
-            <Icon name="chevron" />
-          </a>
+        <div className={styles.stage} aria-hidden>
+          <Character className={styles.character} interactive delay={0.15} />
+          <p className={styles.caption}>{t(c.guide.title, locale)}</p>
         </div>
       </div>
     </section>

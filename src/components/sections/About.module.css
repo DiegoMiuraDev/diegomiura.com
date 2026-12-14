@@ -23,7 +23,6 @@
   border-radius: var(--radius-tile);
   background: var(--bg-elevated);
   box-shadow: var(--shadow-tile);
-  /* `translate` (not `transform`) so hover composes with GSAP's reveal transform */
   transition:
     translate 0.5s var(--ease-out),
     box-shadow 0.5s var(--ease-out);
@@ -34,7 +33,6 @@
   box-shadow: 0 1px 1px rgba(0, 0, 0, 0.02), 0 32px 70px -30px rgba(18, 38, 74, 0.28);
 }
 
-/* App-icon style tile: brushed silver, hairline edge. */
 .icon {
   display: grid;
   place-items: center;

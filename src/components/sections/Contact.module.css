@@ -1,4 +1,3 @@
-/* Closing stage: the hero orb returns, smaller, behind a centered finale. */
 .contact {
   text-align: center;
 }
@@ -7,9 +6,10 @@
   position: absolute;
   z-index: 0;
   left: 50%;
-  top: 44%;
-  width: min(78vw, 440px);
+  top: 42%;
+  width: min(48vw, 240px);
   translate: -50% -50%;
+  opacity: 0.7;
 }
 
 .inner {
@@ -83,42 +83,37 @@
 
 .links {
   display: grid;
-  gap: 0.6rem;
-  width: min(100%, 40rem);
-  margin-top: clamp(2.25rem, 5vw, 3.25rem);
+  gap: 0.75rem;
+  width: min(100%, 28rem);
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
 }
 
 .link {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.95rem 1.25rem;
-  border-radius: 1.1rem;
-  background: var(--glass-bg);
-  box-shadow: var(--glass-edge), 0 8px 24px -14px rgba(18, 38, 74, 0.22);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  font-size: 0.9375rem;
-  letter-spacing: -0.01em;
+  gap: 1rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-tile);
 }
 
 .linkLabel {
-  color: var(--ink);
-  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
 .linkValue {
-  color: var(--muted);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
 }
 
-@media (min-width: 720px) {
-  .links {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .link {
-    flex-direction: column;
-    align-items: center;
-    gap: 0.2rem;
-  }
+.linkValue:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }

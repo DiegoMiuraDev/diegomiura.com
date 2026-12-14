@@ -95,8 +95,20 @@ function NinaStage() {
   );
 }
 
-/* Abstract "product shots" — skeleton UI on a lit stage, no real screenshots yet. */
-function Device({ kind }: Readonly<{ kind: DeviceKind }>) {
+function hostOf(url: string) {
+  try {
+    return new URL(url).host.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+}
+
+/* Product shots: a real screenshot when we have one, otherwise a skeleton UI. */
+function Device({
+  kind,
+  shot,
+  host,
+}: Readonly<{ kind: DeviceKind; shot?: string; host?: string }>) {
   if (kind === "nina") {
     return <NinaStage />;
   }
@@ -137,21 +149,25 @@ function Device({ kind }: Readonly<{ kind: DeviceKind }>) {
 
   if (kind === "browser") {
     return (
-      <div className={styles.browser}>
+      <div className={`${styles.browser} ${shot ? styles.browserLive : ""}`}>
         <div className={styles.chrome}>
           <Lights />
-          <span className={styles.url} />
+          {host ? <span className={styles.urlText}>{host}</span> : <span className={styles.url} />}
         </div>
-        <div className={styles.page}>
-          <span className={styles.lineLg} style={w("58%")} />
-          <span className={styles.lineSm} style={w("40%")} />
-          <span className={styles.media} />
-          <span className={styles.cols}>
-            <i />
-            <i />
-            <i />
-          </span>
-        </div>
+        {shot ? (
+          <img className={styles.shot} src={shot} alt="" />
+        ) : (
+          <div className={styles.page}>
+            <span className={styles.lineLg} style={w("58%")} />
+            <span className={styles.lineSm} style={w("40%")} />
+            <span className={styles.media} />
+            <span className={styles.cols}>
+              <i />
+              <i />
+              <i />
+            </span>
+          </div>
+        )}
       </div>
     );
   }
@@ -178,6 +194,38 @@ function Device({ kind }: Readonly<{ kind: DeviceKind }>) {
   );
 }
 
+function ProjectLinks({ item }: Readonly<{ item: Copy["projects"]["items"][number] }>) {
+  const { locale, c } = useLocale();
+  const repo = "repo" in item ? item.repo : "";
+  const live = item.url && !item.url.includes("github.com") ? item.url : "";
+  const github = item.url.includes("github.com") ? item.url : repo;
+
+  if (!live && !github) {
+    return (
+      <span className={`btn-link ${styles.details} ${styles.detailsMuted}`}>
+        {t(c.projects.detailsSoon, locale)}
+      </span>
+    );
+  }
+
+  return (
+    <div className={styles.actions}>
+      {live ? (
+        <a className={`btn-link ${styles.details}`} href={live} target="_blank" rel="noreferrer">
+          {t(c.projects.detailsLive, locale)}
+          <Icon name="arrowUpRight" />
+        </a>
+      ) : null}
+      {github ? (
+        <a className={`btn-link ${styles.details}`} href={github} target="_blank" rel="noreferrer">
+          {t(c.projects.details, locale)}
+          <Icon name="arrowUpRight" />
+        </a>
+      ) : null}
+    </div>
+  );
+}
+
 export function Projects() {
   const { locale, c } = useLocale();
   const ref = useReveal<HTMLElement>();
@@ -191,9 +239,6 @@ export function Projects() {
         <h2 className="section-title" data-reveal>
           {t(c.projects.title, locale)}
         </h2>
-        <p className="section-lead" data-reveal>
-          {t(c.projects.lead, locale)}
-        </p>
 
         <ul className={styles.grid}>
           {c.projects.items.map((item, i) => (
@@ -233,24 +278,14 @@ export function Projects() {
                     </li>
                   ))}
                 </ul>
-                {item.url ? (
-                  <a
-                    className={`btn-link ${styles.details}`}
-                    href={item.url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {t(c.projects.details, locale)}
-                    <Icon name="arrowUpRight" />
-                  </a>
-                ) : (
-                  <span className={`btn-link ${styles.details} ${styles.detailsMuted}`}>
-                    {t(c.projects.detailsSoon, locale)}
-                  </span>
-                )}
+                <ProjectLinks item={item} />
               </div>
               <div className={styles.stage} aria-hidden>
-                <Device kind={item.visual} />
+                <Device
+                  kind={item.visual}
+                  shot={"shot" in item ? item.shot : undefined}
+                  host={item.url ? hostOf(item.url) : ""}
+                />
               </div>
             </li>
           ))}

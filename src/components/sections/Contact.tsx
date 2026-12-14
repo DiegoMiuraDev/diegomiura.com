@@ -3,8 +3,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useLocale } from "../../i18n/LocaleContext";
 import { t } from "../../i18n/copy";
 import { bezier, useReveal } from "../../motion";
+import { Character } from "../Character";
 import { Icon } from "../Icon";
-import { Orb } from "../Orb";
 import styles from "./Contact.module.css";
 
 export function Contact() {
@@ -24,7 +24,7 @@ export function Contact() {
 
   return (
     <section id="contact" className={`section ${styles.contact}`} ref={ref}>
-      <Orb className={styles.orb} />
+      <Character className={styles.orb} mood="idle" />
 
       <div className={`column ${styles.inner}`}>
         <p className="eyebrow" data-reveal>
@@ -65,7 +65,14 @@ export function Contact() {
           {c.contact.links.map((link) => (
             <li key={link.label} className={styles.link} data-reveal>
               <span className={styles.linkLabel}>{link.label}</span>
-              <span className={styles.linkValue}>{link.value}</span>
+              <a
+                className={styles.linkValue}
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {link.value}
+              </a>
             </li>
           ))}
         </ul>
