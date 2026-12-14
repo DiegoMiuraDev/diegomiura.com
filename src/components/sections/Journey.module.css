@@ -2,12 +2,24 @@
  * --when: width of the dates column; --gap: gutter the rail runs through.
  * Phones collapse to a single column with the rail on the left edge.
  */
+.columns {
+  display: grid;
+  gap: clamp(3rem, 6vw, 5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.heading {
+  margin-bottom: 0.35rem;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
 .timeline {
   --when: 0rem;
   --gap: 2.25rem;
   --pad-y: 1.75rem;
   position: relative;
-  margin-top: clamp(2.5rem, 5vw, 4rem);
 }
 
 .rail {
@@ -122,9 +134,9 @@
 
 @media (min-width: 860px) {
   .timeline {
-    --when: 15rem;
-    --gap: 4.5rem;
-    --pad-y: 2.25rem;
+    --when: 12.5rem;
+    --gap: 3.5rem;
+    --pad-y: 2rem;
   }
 
   .entry {
@@ -136,5 +148,28 @@
   .when {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+@media (min-width: 1100px) {
+  .columns {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2.5rem, 4vw, 4.5rem);
+    align-items: start;
+  }
+
+  .timeline {
+    --when: 0rem;
+    --gap: 2.25rem;
+  }
+
+  .entry {
+    grid-template-columns: none;
+    padding-left: var(--gap);
+  }
+
+  .when {
+    flex-direction: row;
+    align-items: center;
   }
 }

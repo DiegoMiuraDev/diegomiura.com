@@ -105,13 +105,20 @@
   letter-spacing: -0.01em;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.15rem;
+  margin-top: 0.5rem;
+}
+
 .details {
   justify-self: start;
-  margin-top: 0.5rem;
   padding: 0;
 }
 
 .detailsMuted {
+  margin-top: 0.5rem;
   color: var(--faint);
   pointer-events: none;
 }
@@ -319,6 +326,11 @@
   flex-direction: column;
 }
 
+/* Real screenshots sit fully inside the stage instead of bleeding off the bottom. */
+.browserLive {
+  margin-bottom: 10%;
+}
+
 .chrome {
   display: flex;
   align-items: center;
@@ -335,6 +347,31 @@
   margin-inline: auto;
   border-radius: 0.6em;
   background: #e5e7ec;
+}
+
+.urlText {
+  flex: 0 1 68%;
+  height: 1.6em;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 0.6em;
+  background: #e5e7ec;
+  color: rgba(29, 29, 31, 0.55);
+  font-family: var(--mono);
+  font-size: 0.72em;
+  line-height: 1.6em;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  object-fit: cover;
+  object-position: top center;
 }
 
 .page {

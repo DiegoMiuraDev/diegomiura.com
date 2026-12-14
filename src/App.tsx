@@ -1,5 +1,6 @@
 import { MotionConfig } from "framer-motion";
 import { Footer } from "./components/Footer";
+import { Guide } from "./components/Guide";
 import { Nav } from "./components/Nav";
 import { About } from "./components/sections/About";
 import { Contact } from "./components/sections/Contact";
@@ -28,6 +29,7 @@ function Page() {
         <Contact />
       </main>
       <Footer />
+      <Guide />
     </>
   );
 }

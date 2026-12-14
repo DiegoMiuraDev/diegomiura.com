@@ -159,7 +159,9 @@ ol {
   font-size: 1.0625rem;
   font-weight: 500;
   letter-spacing: -0.015em;
-  transition: background 0.25s var(--ease-apple), translate 0.35s var(--ease-out);
+  transition:
+    background 0.25s var(--ease-apple),
+    translate 0.35s var(--ease-out);
 }
 
 .btn-primary:hover {
@@ -195,24 +197,13 @@ ol {
   translate: 0.15em 0;
 }
 
-/* The hero orb, shrunk to a mark. Size it with width/height. */
+/* Nav mark — Dimi's planet in miniature; data URIs can't read tokens, so hex mirrors --character* */
 .orb-mark {
   flex: none;
   display: inline-block;
-  border-radius: 50%;
-  background: radial-gradient(
-    115% 115% at 30% 22%,
-    #ffffff 0%,
-    #eef3f9 22%,
-    #cdd8e8 60%,
-    #9db0cc 88%,
-    #c3cfe1 100%
-  );
-  box-shadow:
-    inset 0 -2px 3px rgba(255, 255, 255, 0.9),
-    inset -2px -3px 5px rgba(56, 88, 142, 0.35),
-    0 3px 8px -2px rgba(20, 40, 80, 0.3),
-    0 0 0 0.5px rgba(29, 29, 31, 0.08);
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'><defs><radialGradient id='p' cx='.36' cy='.3' r='.8'><stop offset='0' stop-color='%23c1dbf5'/><stop offset='.45' stop-color='%236ba8e8'/><stop offset='1' stop-color='%233d7cc9'/></radialGradient><linearGradient id='r' x2='0' y2='1'><stop offset='0' stop-color='%237ca9db'/><stop offset='.5' stop-color='%238eb6e0'/><stop offset='1' stop-color='%23aac8e8'/></linearGradient><clipPath id='b'><rect x='-13' y='-13' width='26' height='15'/></clipPath><clipPath id='f'><rect x='-13' width='26' height='13'/></clipPath><path id='o' fill='url(%23r)' fill-rule='evenodd' d='M-11.9 0a11.9 4.28 0 1 0 23.8 0a11.9 4.28 0 1 0-23.8 0zM-7.6 0a7.6 2.74 0 1 0 15.2 0a7.6 2.74 0 1 0-15.2 0z'/></defs><g transform='rotate(-14)'><use href='%23o' clip-path='url(%23b)'/></g><circle r='6.8' fill='url(%23p)'/><g transform='rotate(-14)'><use href='%23o' clip-path='url(%23f)'/></g></svg>")
+    center / contain no-repeat;
+  filter: drop-shadow(0 1px 2px rgba(22, 53, 95, 0.24));
 }
 
 .sr-only {

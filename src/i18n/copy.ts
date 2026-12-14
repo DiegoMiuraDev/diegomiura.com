@@ -42,8 +42,8 @@ export const copy = {
   about: {
     eyebrow: { pt: "Sobre", en: "About" },
     statement: {
-      pt: "Analista e Engenheiro de Software com foco em IA aplicada, desenvolvimento e integrações de soluções com ferramentas backend e frontend. Me formei no início de 2026 com bacharelado em Ciência da Computação e agora estou concluindo a pós-graduação em Inteligência Artificial e Machine Learning.",
-      en: "Software analyst and engineer focused on applied AI, building and integrating solutions across backend and frontend. I graduated in early 2026 with a bachelor's degree in Computer Science and I'm now completing a postgraduate program in Artificial Intelligence and Machine Learning.",
+      pt: "Analista e Engenheiro de Software com foco em IA aplicada, desenvolvimento e integrações de soluções com ferramentas backend e frontend. Me formei em 2025 com bacharelado em Ciência da Computação no Grupo Anchieta e agora estou concluindo a pós-graduação em Inteligência Artificial e Machine Learning na UniCesumar.",
+      en: "Software analyst and engineer focused on applied AI, building and integrating solutions across backend and frontend. I graduated in 2025 with a bachelor's degree in Computer Science from Grupo Anchieta and I'm now completing a postgraduate program in Artificial Intelligence and Machine Learning at UniCesumar.",
     },
     points: [
       {
@@ -66,8 +66,8 @@ export const copy = {
         icon: "gauge",
         title: { pt: "Formação", en: "Education" },
         body: {
-          pt: "Bacharel em Ciência da Computação (2026) e pós em IA e Machine Learning em andamento.",
-          en: "B.Sc. in Computer Science (2026) and a postgraduate program in AI and Machine Learning underway.",
+          pt: "Bacharel em Ciência da Computação (2025, Grupo Anchieta) e pós em IA e Machine Learning na UniCesumar, em andamento.",
+          en: "B.Sc. in Computer Science (2025, Grupo Anchieta) and a postgraduate program in AI and Machine Learning at UniCesumar underway.",
         },
       },
     ],
@@ -75,12 +75,8 @@ export const copy = {
   projects: {
     eyebrow: { pt: "Projetos & Apps", en: "Projects & Apps" },
     title: {
-      pt: "Coisas que saíram do notebook.",
-      en: "Things that left the notebook.",
-    },
-    lead: {
-      pt: "Produto em produção e experimentos. O destaque é a NINA — SaaS de afiliados no WhatsApp.",
-      en: "Shipped product and experiments. The highlight is NINA — an affiliate SaaS on WhatsApp.",
+      pt: "Apps que não ficaram só no papel.",
+      en: "Apps that didn't stay just on paper.",
     },
     items: [
       {
@@ -102,28 +98,31 @@ export const copy = {
       },
       {
         visual: "browser",
-        tag: { pt: "Web", en: "Web" },
-        title: { pt: "Studio Norte", en: "Studio Norte" },
+        tag: { pt: "Landing", en: "Landing" },
+        title: { pt: "Sinzu Integrative", en: "Sinzu Integrative" },
         description: {
-          pt: "Placeholder — próximo case web entra aqui.",
-          en: "Placeholder — the next web case goes here.",
+          pt: "Landing page multilíngue para osteopatia integrativa, em português, inglês, italiano e espanhol. Home, blog e contato, com botão flutuante e CTAs de WhatsApp rastreados no Google Tag Manager.",
+          en: "Multilingual landing page for integrative osteopathy, in Portuguese, English, Italian, and Spanish. Home, blog, and contact, with a floating WhatsApp button and CTAs tracked in Google Tag Manager.",
         },
-        stack: ["React", "GSAP", "Vite"],
-        url: "",
+        stack: ["Next.js", "next-intl", "GTM", "Vercel"],
+        url: "https://sinzuintegrative.com/en",
+        repo: "https://github.com/DiegoMiuraDev/sinzu-integrative",
+        shot: "/sinzu-home.jpg",
       },
       {
         visual: "phone",
-        tag: { pt: "App", en: "App" },
-        title: { pt: "Em breve", en: "Coming soon" },
+        tag: { pt: "Agente", en: "Agent" },
+        title: { pt: "Agent HubSpot avançado", en: "Advanced HubSpot agent" },
         description: {
-          pt: "Placeholder — próximo app mobile entra aqui.",
-          en: "Placeholder — the next mobile app goes here.",
+          pt: "Agente avançado para HubSpot, ainda em homologação. Em breve.",
+          en: "An advanced HubSpot agent, still in staging. Coming soon.",
         },
-        stack: ["React Native", "TypeScript"],
+        stack: ["HubSpot", "Node.js", "IA"],
         url: "",
       },
     ],
     details: { pt: "Ver no GitHub", en: "View on GitHub" },
+    detailsLive: { pt: "Ver ao vivo", en: "View live" },
     detailsSoon: { pt: "Em breve", en: "Coming soon" },
     ninaMock: {
       dashTitle: { pt: "Painel", en: "Dashboard" },
@@ -174,42 +173,29 @@ export const copy = {
       en: "Recent activity.",
     },
     lead: {
-      pt: "Lorem ipsum — em breve puxamos a API do GitHub de verdade.",
-      en: "Lorem ipsum — soon this will pull the real GitHub API.",
+      pt: "Repositórios públicos e o gráfico de contribuições do último ano, direto da API.",
+      en: "Public repositories and last year’s contribution graph, pulled from the API.",
     },
-    handle: "@diegomiura",
+    note: {
+      pt: "No dia a dia da empresa em que atuo, o fluxo principal é no GitLab. O GitHub aqui é o lado público e pessoal.",
+      en: "At the company I work for, the main workflow is on GitLab. GitHub here is the public, personal side.",
+    },
+    handle: "@DiegoMiuraDev",
     graphCaption: {
-      pt: "contribuições no último ano · ilustrativo",
-      en: "contributions in the last year · illustrative",
+      pt: "contribuições no último ano",
+      en: "contributions in the last year",
     },
     less: { pt: "Menos", en: "Less" },
     more: { pt: "Mais", en: "More" },
-    repos: [
-      {
-        name: "portfolio",
-        description: {
-          pt: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          en: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-        },
-        lang: "TypeScript",
-      },
-      {
-        name: "motion-kit",
-        description: {
-          pt: "Ut enim ad minim veniam, quis nostrud exercitation.",
-          en: "Ut enim ad minim veniam, quis nostrud exercitation.",
-        },
-        lang: "JavaScript",
-      },
-      {
-        name: "notes-api",
-        description: {
-          pt: "Duis aute irure dolor in reprehenderit in voluptate.",
-          en: "Duis aute irure dolor in reprehenderit in voluptate.",
-        },
-        lang: "Go",
-      },
-    ],
+    emptyDesc: { pt: "Sem descrição.", en: "No description." },
+    loadError: {
+      pt: "Não deu para carregar o GitHub agora. Abre o perfil pelo link.",
+      en: "Couldn’t load GitHub just now. Open the profile from the link.",
+    },
+    siteRepoDesc: {
+      pt: "Este site — portfólio em React, com motion e i18n.",
+      en: "This site — a React portfolio with motion and i18n.",
+    },
   },
   journey: {
     eyebrow: { pt: "Trajetória", en: "Journey" },
@@ -217,47 +203,97 @@ export const copy = {
       pt: "Experiência e formação.",
       en: "Experience and education.",
     },
-    items: [
+    experienceHeading: { pt: "Experiência", en: "Experience" },
+    educationHeading: { pt: "Formação", en: "Education" },
+    experience: [
       {
-        when: { pt: "2024 — hoje", en: "2024 — present" },
+        when: { pt: "Jul 2025 — hoje", en: "Jul 2025 — present" },
         kind: { pt: "Trabalho", en: "Work" },
-        title: { pt: "Empresa Exemplo", en: "Example Company" },
+        title: { pt: "Hook Digital", en: "Hook Digital" },
         role: {
-          pt: "Desenvolvedor Front-end",
-          en: "Front-end Developer",
+          pt: "Engenheiro de software · Tempo integral · São Paulo (remoto)",
+          en: "Software engineer · Full-time · São Paulo (remote)",
         },
         bullets: {
           pt: [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-            "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+            "Integrações em Node.js entre sistemas externos e o HubSpot, com sincronização contínua de dados para múltiplos clientes da Hook Digital.",
+            "Consultas complexas em PostgreSQL e MySQL para extração e processamento, com foco em integridade das informações no CRM.",
+            "Propriedades customizadas, workflows e Custom Objects no HubSpot para automatizar processos de vendas e marketing.",
+            "IA generativa na arquitetura dessas integrações, com prompts e agentes que orientam implementações mais seguras.",
           ],
           en: [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-            "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+            "Node.js integrations between external systems and HubSpot, keeping data in continuous sync for multiple Hook Digital clients.",
+            "Complex PostgreSQL and MySQL queries for extraction and processing, with a focus on CRM data integrity.",
+            "Custom properties, workflows, and Custom Objects in HubSpot to automate sales and marketing processes.",
+            "Generative AI in the architecture of those integrations, with prompts and agents that steer safer implementations.",
           ],
         },
       },
       {
-        when: { pt: "2022 — 2024", en: "2022 — 2024" },
-        kind: { pt: "Estudos", en: "Studies" },
-        title: { pt: "Universidade Exemplo", en: "Example University" },
+        when: { pt: "Fev 2023 — Ago 2024", en: "Feb 2023 — Aug 2024" },
+        kind: { pt: "Estágio", en: "Internship" },
+        title: { pt: "Agência Inbound", en: "Agência Inbound" },
         role: {
-          pt: "Ciência da Computação",
-          en: "Computer Science",
+          pt: "Front-end developer · Atibaia, SP (remoto)",
+          en: "Front-end developer · Atibaia, SP (remote)",
         },
         bullets: {
-          pt: ["Ut enim ad minim veniam, quis nostrud exercitation ullamco."],
-          en: ["Ut enim ad minim veniam, quis nostrud exercitation ullamco."],
+          pt: [
+            "Templates responsivos e módulos customizados em HubL, HTML, CSS e JavaScript, com landing pages otimizadas para conversão.",
+            "Interfaces mobile-first, com ganho nas taxas de conversão de leads no ecossistema dos clientes.",
+          ],
+          en: [
+            "Responsive templates and custom modules in HubL, HTML, CSS, and JavaScript, shipping conversion-focused landing pages.",
+            "Mobile-first interfaces that lifted lead conversion rates across client ecosystems.",
+          ],
+        },
+      },
+    ],
+    education: [
+      {
+        when: { pt: "Mar 2026 — hoje", en: "Mar 2026 — present" },
+        kind: { pt: "Pós", en: "Postgrad" },
+        title: { pt: "UniCesumar", en: "UniCesumar" },
+        role: {
+          pt: "Pós-graduação em IA e Machine Learning",
+          en: "Postgraduate degree in AI and Machine Learning",
+        },
+        bullets: {
+          pt: [
+            "Formação em andamento, ligando engenharia de dados e automação a IA aplicada a processos de negócio.",
+          ],
+          en: [
+            "Program underway, connecting data engineering and automation to AI applied to business processes.",
+          ],
         },
       },
       {
-        when: { pt: "2021 — 2022", en: "2021 — 2022" },
-        kind: { pt: "Trabalho", en: "Work" },
-        title: { pt: "Studio Placeholder", en: "Placeholder Studio" },
-        role: { pt: "Web Developer", en: "Web Developer" },
+        when: { pt: "Fev 2022 — Dez 2025", en: "Feb 2022 — Dec 2025" },
+        kind: { pt: "Graduação", en: "Bachelor" },
+        title: { pt: "Grupo Anchieta", en: "Grupo Anchieta" },
+        role: {
+          pt: "Bacharelado em Ciência da Computação",
+          en: "Bachelor’s in Computer Science",
+        },
         bullets: {
-          pt: ["Duis aute irure dolor in reprehenderit in voluptate velit."],
-          en: ["Duis aute irure dolor in reprehenderit in voluptate velit."],
+          pt: ["Graduação concluída em dezembro de 2025."],
+          en: ["Degree completed in December 2025."],
+        },
+      },
+      {
+        when: { pt: "Jan 2021 — Nov 2021", en: "Jan 2021 — Nov 2021" },
+        kind: { pt: "Técnico", en: "Technical" },
+        title: {
+          pt: "ETEC — Escola Técnica Estadual de São Paulo",
+          en: "ETEC — São Paulo State Technical School",
+        },
+        role: {
+          pt: "Técnico em Análise e Desenvolvimento de Sistemas",
+          en: "Technician in Systems Analysis and Development",
+        },
+        bullets: {
+          pt: ["Curso na ETECVAV de Jundiaí/SP."],
+          en: ["Program at ETECVAV in Jundiaí, SP."],
         },
       },
     ],
@@ -269,16 +305,60 @@ export const copy = {
       en: "Shall we talk?",
     },
     lead: {
-      pt: "Tem um projeto, uma vaga ou uma ideia? Lorem ipsum — me manda uma mensagem.",
-      en: "Got a project, a role, or an idea? Lorem ipsum — send me a message.",
+      pt: "Tem um projeto, uma vaga ou uma ideia? Me manda uma mensagem.",
+      en: "Got a project, a role, or an idea? Send me a message.",
     },
-    email: "diego@example.com",
+    email: "di.miura@hotmail.com",
     copy: { pt: "Copiar e-mail", en: "Copy email" },
     copied: { pt: "Copiado", en: "Copied" },
     links: [
-      { label: "LinkedIn", value: "in/diegomiura" },
-      { label: "GitHub", value: "@diegomiura" },
-      { label: "WhatsApp", value: "+55 11 00000-0000" },
+      {
+        label: "LinkedIn",
+        value: "in/diegomiura2003",
+        href: "https://www.linkedin.com/in/diegomiura2003/",
+      },
+      {
+        label: "GitHub",
+        value: "@DiegoMiuraDev",
+        href: "https://github.com/DiegoMiuraDev",
+      },
+      {
+        label: "WhatsApp",
+        value: "+55 11 99227-1435",
+        href: "https://wa.me/5511992271435",
+      },
+    ],
+  },
+  guide: {
+    open: { pt: "Pergunte ao Dimi", en: "Ask Dimi" },
+    close: { pt: "Fechar conversa", en: "Close chat" },
+    title: {
+      pt: "Eu sou o Dimi, seu agente guia neste portfólio",
+      en: "I'm Dimi, your guide agent for this portfolio",
+    },
+    hint: {
+      pt: "Um Saturno animado. Responde só com o que está nesta página.",
+      en: "An animated little Saturn. Answers only from what’s on this page.",
+    },
+    placeholder: {
+      pt: "Experiência, projetos, formação…",
+      en: "Experience, projects, education…",
+    },
+    send: { pt: "Enviar", en: "Send" },
+    pending: { pt: "Escrevendo…", en: "Writing…" },
+    showSection: { pt: "Ver na página", en: "Show on the page" },
+    error: {
+      pt: "Não consegui responder agora. Tenta de novo.",
+      en: "Couldn’t answer just now. Try again.",
+    },
+    retry: { pt: "Tentar de novo", en: "Try again" },
+    suggestions: [
+      {
+        pt: "No que você trabalha hoje?",
+        en: "What are you working on today?",
+      },
+      { pt: "Me conta da NINA", en: "Tell me about NINA" },
+      { pt: "Qual a sua formação?", en: "What’s your education?" },
     ],
   },
   footer: {

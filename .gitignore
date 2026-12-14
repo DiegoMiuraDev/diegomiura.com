@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# API keys for the portfolio guide. Never commit.
+.env
+.env.*
+!.env.example
+
 # Local screenshot tooling
 .shots/
 

@@ -10,13 +10,21 @@
   --faint: #a1a1a6;
   --line: rgba(29, 29, 31, 0.1);
   --surface: #ececef;
+  --surface-2: #e4e4e7;
   --accent: #0071e3;
   --accent-hover: #0077ed;
+  --accent-soft: rgba(0, 113, 227, 0.1);
   --link: #0066cc;
   --link-dark: #2997ff;
   --on-accent: #ffffff;
+  --character: #6ba8e8;
+  --character-deep: #3d7cc9;
+  --character-ink: #16355f;
+  --character-ring: #8eb6e0;
+  --character-glow: rgba(74, 144, 226, 0.3);
 
   --font: "Geist Variable", "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+  --display: var(--font);
   --mono: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
   --emoji: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
 
@@ -38,6 +46,7 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
     inset 0 -1px 0 rgba(255, 255, 255, 0.35),
     0 0 0 0.5px rgba(29, 29, 31, 0.09);
+  --panel-edge: inset 0 0 0 1px var(--line);
   --shadow-dock: 0 14px 40px -14px rgba(18, 38, 74, 0.24), 0 2px 6px rgba(0, 0, 0, 0.04);
   --shadow-tile: 0 1px 1px rgba(0, 0, 0, 0.02), 0 24px 60px -28px rgba(18, 38, 74, 0.2);
 

@@ -1,0 +1,114 @@
+.root {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 200 / 180;
+  pointer-events: none;
+}
+
+.glow {
+  position: absolute;
+  inset: 14% 12% 18%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--character-glow), transparent);
+  filter: blur(14px);
+}
+
+.shadow {
+  position: absolute;
+  left: 32%;
+  right: 32%;
+  bottom: 6%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--character-ink) 24%, transparent),
+    transparent
+  );
+}
+
+.float,
+.look {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Planet */
+
+.planetLight {
+  stop-color: color-mix(in oklab, var(--character) 42%, #fff);
+}
+
+.planetBase {
+  stop-color: var(--character);
+}
+
+.planetShade {
+  stop-color: var(--character-deep);
+}
+
+.body {
+  stroke: color-mix(in srgb, var(--character-ink) 18%, transparent);
+  stroke-width: 1;
+}
+
+.ringShadow {
+  fill: var(--character-ink);
+  opacity: 0.28;
+}
+
+.highlight {
+  fill: #fff;
+  opacity: 0.5;
+}
+
+.sparkle {
+  fill: #fff;
+  opacity: 0.85;
+}
+
+/* Ring — must stay opaque: its back and front copies overlap past the equator. */
+
+.ringBack {
+  stop-color: color-mix(in oklab, var(--character-ring) 78%, var(--character-deep));
+}
+
+.ringSide {
+  stop-color: var(--character-ring);
+}
+
+.ringFront {
+  stop-color: color-mix(in oklab, var(--character-ring) 75%, #fff);
+}
+
+/* Face */
+
+.cheek {
+  fill: #ffa9bf;
+  opacity: 0.7;
+}
+
+.eye {
+  fill: var(--character-ink);
+}
+
+.eyeShine {
+  fill: #fff;
+}
+
+.mouth {
+  fill: var(--character-ink);
+}
+
+.tongue {
+  fill: #ff8fab;
+}
