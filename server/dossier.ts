@@ -39,7 +39,7 @@ export function buildDossier(): string {
     );
   }
   lines.push(
-    "The Advanced HubSpot agent is still in staging/homologation — do not invent a URL, screenshots, or launch date. Sinzu Integrative is live at https://sinzuintegrative.com/en. The NINA phone on the page is sample UI, not a live offer — do not share sample product links.",
+    "Site Radar has no public URL or repository listed — do not invent one, nor a launch date. Sinzu Integrative is live at https://sinzuintegrative.com/en. The NINA phone on the page is sample UI, not a live offer — do not share sample product links.",
     `Clients (pt): ${copy.clients.lead.pt}`,
     `Clients (en): ${copy.clients.lead.en}`,
     `Client names: ${copy.clients.items.map((item) => item.name).join(", ")}.`,
