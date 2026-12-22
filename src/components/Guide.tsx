@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useLocale } from "../i18n/LocaleContext";
 import { t } from "../i18n/copy";
+import { RESUME_FILENAME, RESUME_URL } from "../lib/resume";
 import { scrollToId } from "../motion";
 import { Character } from "./Character";
 import { Icon } from "./Icon";
@@ -15,7 +16,13 @@ type ChatMessage = {
   role: "user" | "assistant";
   text: string;
   section?: SectionId;
+  kind?: "resumeOffer" | "resumeLink";
+  /** Rendered in the UI only; never sent to the model. */
+  local?: boolean;
 };
+
+const AFFIRMATIVE = /^(sim|s|claro|quero|pode|bora|ok|okay|beleza|manda|yes|y|sure|yep|yeah|please|por favor)\b/i;
+const NEGATIVE = /^(n[aã]o|agora n[aã]o|no|nope|not now)\b/i;
 
 function isSection(value: unknown): value is SectionId {
   return typeof value === "string" && sections.includes(value as SectionId);
@@ -51,9 +58,35 @@ export function Guide() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  function answerResumeOffer(text: string, accepted: boolean, history = messages) {
+    const reply: ChatMessage[] = accepted
+      ? [
+          {
+            id: crypto.randomUUID(),
+            role: "assistant",
+            text: t(c.guide.resumeHere, locale),
+            kind: "resumeLink",
+            local: true,
+          },
+        ]
+      : [];
+    setMessages([
+      ...history,
+      { id: crypto.randomUUID(), role: "user", text, local: true },
+      ...reply,
+    ]);
+    setDraft("");
+    setFailed(false);
+  }
+
   async function send(text: string, history = messages) {
     const trimmed = text.trim();
     if (!trimmed || pending) return;
+
+    if (history.at(-1)?.kind === "resumeOffer") {
+      if (AFFIRMATIVE.test(trimmed)) return answerResumeOffer(trimmed, true, history);
+      if (NEGATIVE.test(trimmed)) return answerResumeOffer(trimmed, false, history);
+    }
 
     const next: ChatMessage[] = [
       ...history,
@@ -70,25 +103,44 @@ export function Guide() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           locale,
-          messages: next.slice(-8).map((message) => ({
-            role: message.role,
-            content: message.text,
-          })),
+          messages: next
+            .filter((message) => !message.local)
+            .slice(-6)
+            .map((message) => ({ role: message.role, content: message.text })),
         }),
       });
-      const data = (await response.json()) as { reply?: unknown; section?: unknown };
+      const data = (await response.json()) as {
+        reply?: unknown;
+        section?: unknown;
+        resume?: unknown;
+      };
       if (!response.ok || typeof data.reply !== "string" || !data.reply.trim()) {
         throw new Error("chat failed");
       }
-      setMessages((current) => [
-        ...current,
-        {
-          id: crypto.randomUUID(),
-          role: "assistant",
-          text: data.reply as string,
-          section: isSection(data.section) ? data.section : undefined,
-        },
-      ]);
+      const reply = data.reply;
+      setMessages((current) => {
+        const answered: ChatMessage[] = [
+          ...current,
+          {
+            id: crypto.randomUUID(),
+            role: "assistant",
+            text: reply,
+            section: isSection(data.section) ? data.section : undefined,
+          },
+        ];
+        const alreadyShared = current.some((message) => message.kind === "resumeLink");
+        if (data.resume !== true || alreadyShared) return answered;
+        return [
+          ...answered,
+          {
+            id: crypto.randomUUID(),
+            role: "assistant",
+            text: t(c.guide.resumeOffer, locale),
+            kind: "resumeOffer",
+            local: true,
+          },
+        ];
+      });
     } catch {
       setFailed(true);
     } finally {
@@ -131,12 +183,34 @@ export function Guide() {
               </ul>
             ) : null}
 
-            {messages.map((message) => (
+            {messages.map((message, index) => (
               <div
                 key={message.id}
                 className={message.role === "user" ? styles.user : styles.assistant}
               >
                 <p>{message.text}</p>
+                {message.kind === "resumeLink" ? (
+                  <a className={styles.download} href={RESUME_URL} download={RESUME_FILENAME}>
+                    <Icon name="download" />
+                    {t(c.guide.resumeDownload, locale)}
+                  </a>
+                ) : null}
+                {message.kind === "resumeOffer" && index === messages.length - 1 ? (
+                  <div className={styles.choices}>
+                    <button
+                      type="button"
+                      onClick={() => answerResumeOffer(t(c.guide.resumeYes, locale), true)}
+                    >
+                      {t(c.guide.resumeYes, locale)}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => answerResumeOffer(t(c.guide.resumeNo, locale), false)}
+                    >
+                      {t(c.guide.resumeNo, locale)}
+                    </button>
+                  </div>
+                ) : null}
                 {message.section ? (
                   <button
                     type="button"
@@ -184,7 +258,7 @@ export function Guide() {
               ref={inputRef}
               rows={1}
               value={draft}
-              maxLength={600}
+              maxLength={400}
               placeholder={t(c.guide.placeholder, locale)}
               aria-label={t(c.guide.placeholder, locale)}
               onChange={(event) => setDraft(event.target.value)}

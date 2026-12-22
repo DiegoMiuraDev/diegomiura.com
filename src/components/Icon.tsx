@@ -22,6 +22,7 @@ const paths = {
   chevron: <path d="m9.5 6 6 6-6 6" />,
   arrowUpRight: <path d="M7.5 16.5 16.5 7.5M9 7.5h7.5V15" />,
   arrowUp: <path d="M12 19V5.5M6.5 11 12 5.5 17.5 11" />,
+  download: <path d="M12 4.5V15M6.5 10l5.5 5.5 5.5-5.5M5 19.5h14" />,
   copy: (
     <>
       <rect x="8.5" y="8.5" width="11.5" height="11.5" rx="3" />

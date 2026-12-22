@@ -125,6 +125,17 @@
   color: #ffffff;
 }
 
+.resume {
+  gap: 0.35rem;
+  color: #8aa4c2;
+  font-size: 0.9em;
+}
+
+.resume svg {
+  width: 1em;
+  height: 1em;
+}
+
 .stage {
   position: relative;
   display: grid;

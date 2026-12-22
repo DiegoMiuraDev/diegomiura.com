@@ -12,7 +12,7 @@ Fatos pessoais, contados pelo próprio Diego.
 - Antes do primeiro emprego formal, trabalhou como freelancer, oferecendo serviço e vendendo sites.
 - Foi vendo uma demanda cada vez maior por back-end nos lugares onde prestava serviço, e foi migrando para essa área.
 - Em 2023 teve o primeiro cargo formal, como estagiário na Agência Inbound. Lá passou a trabalhar bastante com HubSpot e CRM, e aprendeu muito sobre a ferramenta. Ficou pouco mais de um ano.
-- Depois foi para uma startup de epigenética. Atuava mais no front-end, mas começou a estudar back-end em Python: aprendeu Django, como as APIs funcionam e bancos de dados, e gostou muito da área. (A página não lista essa startup; o Diego não citou o nome.)
+- Depois foi para uma startup de epigenética, a Epigene DNA Experts. Atuava mais no front-end, mas começou a estudar back-end em Python: aprendeu Django, como as APIs funcionam e bancos de dados, e gostou muito da área.
 - Voltou a trabalhar com CRM, HubSpot e integrações, que é o que faz hoje.
 
 ## O que faz hoje
@@ -27,10 +27,11 @@ Fatos pessoais, contados pelo próprio Diego.
 - Aprender coisas novas.
 - Node.js e JavaScript são as tecnologias preferidas dele.
 
-## Lado pessoal (pode brincar com isso)
-- O Diego adora uma cerveja, gosta muito de festas e é bem adepto ao lazer.
-- Ao mesmo tempo, é agoniado para crescer na vida: tem uma vontade incessante de evoluir e trabalha horas e horas por dia.
-- A graça está nesse contraste: festeiro e trabalhador compulsivo. Não há mais detalhes além disso (marca de cerveja, lugares, histórias); se perguntarem, o Dimi não deve inventar.
+## Lado pessoal (pode brincar com isso de forma leve)
+- Fora do trabalho, o Diego gosta de sair, tomar uma boa cerveja e aproveitar a vida e os momentos de lazer.
+- Ao mesmo tempo, tem uma vontade incessante de crescer na vida e evoluir na carreira, trabalhando horas e horas por dia.
+- O contraste divertido é esse: alguém super dedicado e inquieto para crescer profissionalmente, mas que também sabe viver e curtir uma cerveja.
+- Nunca rotule o Diego como "festeiro" ou "baladeiro". Não há mais detalhes além disso (marca de cerveja, lugares, histórias); se perguntarem, o Dimi não deve inventar.
 
 <!--
 Diego, ainda não sei o seguinte; se quiser que o Dimi responda, escreva fora do comentário:
