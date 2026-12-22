@@ -1,5 +1,6 @@
 import { useLocale } from "../../i18n/LocaleContext";
 import { t } from "../../i18n/copy";
+import { RESUME_FILENAME, RESUME_URL } from "../../lib/resume";
 import { ease, gsap, useIntro, useMotion } from "../../motion";
 import { Character } from "../Character";
 import { Icon } from "../Icon";
@@ -57,6 +58,14 @@ export function Hero() {
               <a className={`btn-link ${styles.link}`} href="#contact">
                 {t(c.hero.ctaSecondary, locale)}
                 <Icon name="chevron" />
+              </a>
+              <a
+                className={`btn-link ${styles.link} ${styles.resume}`}
+                href={RESUME_URL}
+                download={RESUME_FILENAME}
+              >
+                <Icon name="download" />
+                {t(c.hero.ctaResume, locale)}
               </a>
             </div>
           </div>

@@ -4,7 +4,14 @@ import { isGuideSection, type GuideSection } from "./dossier.ts";
 export type GuideAnswer = {
   reply: string;
   section: GuideSection | null;
+  resume?: boolean;
 };
+
+const RESUME_QUESTION = /curr[ií]cul|\bcv\b|r[eé]sum[eé]|\bcurriculum\b/i;
+
+export function asksForResume(text: string): boolean {
+  return RESUME_QUESTION.test(text);
+}
 
 type Intent = {
   id: string;
@@ -26,11 +33,17 @@ const intents: Intent[] = [
   },
   { id: "whale", section: "github", words: ["whale", "spotify"] },
   {
+    id: "resume",
+    section: "journey",
+    words: ["curriculo", "curriculum", "resume", " cv"],
+  },
+  {
     id: "fun",
     section: "about",
     words: ["cerveja", "beer", "bebe", "drink", "festa", "party", "balada", "lazer", "hobby", "hobbies", "tempo livre", "free time", "diversao", "fun"],
   },
-  { id: "hook", section: "journey", words: ["hook", "hubspot", "postgres", "mysql", "crm"] },
+  { id: "hook", section: "journey", words: ["hook", "hubspot", "n8n", "fde", "forward deployed", "crm"] },
+  { id: "experience", section: "journey", words: ["epigene", "epigenet"] },
   {
     id: "inbound",
     section: "journey",
@@ -86,9 +99,13 @@ const replies: Record<string, Record<Locale, string>> = {
     pt: "A NINA é um SaaS de automação de WhatsApp e produção de conteúdo para afiliados. Dispara ofertas quentes e cupons de forma configurável, transforma a imagem de cada produto da esteira em vídeo e tem um agente que ajusta a oferta ao lead escolhido, valida e gera o título antes de enviar. A stack é worker em Python, API FastAPI e dashboard em React, com Postgres. O repositório público está com o RoBruns, que contribuiu no projeto.",
     en: "NINA is a WhatsApp automation and content-production SaaS for affiliates. It sends hot offers and coupons on a configurable schedule, turns each product image in the queue into a video, and runs an agent that tailors the offer to the chosen lead, validates it, and writes the title before sending. The stack is a Python worker, a FastAPI backend, and a React dashboard, with Postgres. The public repo is with RoBruns, who contributed to the project.",
   },
+  resume: {
+    pt: "Em resumo: o Diego está na Hook Digital desde julho de 2025, onde passou de Engenheiro de Software I e II a AI Forward Deployed Engineer em dezembro de 2026, com integrações de API, automações no n8n e o agente de IA da agência em Python. Antes, estagiou na Epigene DNA Experts e na Agência Inbound. É bacharel em Ciência da Computação e cursa pós em IA e Machine Learning na UniCesumar.",
+    en: "In short: Diego has been at Hook Digital since July 2025, growing from Software Engineer I and II to AI Forward Deployed Engineer in December 2026, working on API integrations, n8n automations, and the agency's Python AI agent. Before that he interned at Epigene DNA Experts and Agência Inbound. He holds a B.Sc. in Computer Science and is in a postgraduate program in AI and Machine Learning at UniCesumar.",
+  },
   fun: {
-    pt: "Pode ficar tranquilo, ele é humano: o Diego adora uma cerveja, curte uma festa e é bem adepto ao lazer. O mistério é quando sobra tempo, porque ele também tem uma vontade incessante de crescer e trabalha horas e horas por dia. Digamos que ele orbita entre o bar e o terminal.",
-    en: "Rest assured, he's human: Diego loves a beer, enjoys a good party, and is a big fan of leisure. The mystery is when he finds the time, since he also has a relentless drive to grow and works hours and hours every day. Let's say he orbits between the bar and the terminal.",
+    pt: "Pode ficar tranquilo, ele não vive só no terminal: o Diego curte sair, tomar uma boa cerveja e aproveitar a vida nos momentos de lazer. A graça é conciliar isso com a vontade incessante de crescer e as horas e horas de foco todo dia — equilíbrio orbital.",
+    en: "Rest assured, he doesn't live only in the terminal: Diego enjoys going out, having a good beer, and making the most of his downtime. The fun part is balancing that with a relentless drive to grow and long hours of deep work every day — orbital balance.",
   },
   radar: {
     pt: "O Site Radar é um app que busca e prospecta leads pela API do Google Maps, por localização. Para cada lead ele prepara um site, uma imagem e uma mensagem, e só envia no WhatsApp depois de uma aprovação humana.",
@@ -103,20 +120,20 @@ const replies: Record<string, Record<Locale, string>> = {
     en: "Whale-APP is a public repo: a TypeScript agent that searches for music on Spotify. Day-to-day company code lives on GitLab, so GitHub is the personal side.",
   },
   hook: {
-    pt: "Desde julho de 2025 ele é engenheiro de software na Hook Digital, em tempo integral e remoto, em São Paulo. Faz integrações em Node.js entre sistemas externos e o HubSpot, consultas em PostgreSQL e MySQL, workflows e Custom Objects, e usa IA generativa na arquitetura dessas integrações.",
-    en: "Since July 2025 he has been a full-time remote software engineer at Hook Digital, in São Paulo. He builds Node.js integrations between external systems and HubSpot, writes PostgreSQL and MySQL queries, sets up workflows and Custom Objects, and uses generative AI in the architecture of those integrations.",
+    pt: "O Diego está na Hook Digital, agência parceira Elite da HubSpot, desde julho de 2025, e é AI Forward Deployed Engineer desde dezembro de 2026. Cuida de integrações de API, automações no n8n e do agente de IA proprietário da agência, em Python, e traduz dores do cliente em escopo técnico, KPIs e arquitetura de IA ponta a ponta.",
+    en: "Diego has been at Hook Digital, an Elite HubSpot partner agency, since July 2025, and an AI Forward Deployed Engineer since December 2026. He handles API integrations, n8n automations, and the agency's proprietary Python AI agent, and turns client pain points into technical scope, KPIs, and end-to-end AI architecture.",
   },
   inbound: {
-    pt: "O primeiro estágio foi na Agência Inbound, de fevereiro de 2023 a agosto de 2024, remoto, em Atibaia. Front-end: templates e módulos em HubL, HTML, CSS e JavaScript, com landing pages e interface mobile-first.",
-    en: "His first role was an internship at Agência Inbound, from February 2023 to August 2024, remote, in Atibaia. Front-end: templates and modules in HubL, HTML, CSS, and JavaScript, with landing pages and a mobile-first interface.",
+    pt: "O primeiro estágio foi na Agência Inbound, de fevereiro de 2023 a agosto de 2024, em São Paulo. Front-end: templates, módulos e landing pages com HubL, HTML, CSS e JavaScript, e interfaces responsivas para melhorar a conversão de leads.",
+    en: "His first role was an internship at Agência Inbound, from February 2023 to August 2024, in São Paulo. Front-end: templates, modules, and landing pages with HubL, HTML, CSS, and JavaScript, plus responsive interfaces to improve lead conversion.",
   },
   education: {
     pt: "A formação, da mais recente: pós em IA e Machine Learning na UniCesumar, desde março de 2026. Bacharelado em Ciência da Computação no Grupo Anchieta, de fevereiro de 2022 a dezembro de 2025. Técnico em Análise e Desenvolvimento de Sistemas na ETEC, em 2021, na ETECVAV de Jundiaí.",
     en: "Education, newest first: a postgraduate degree in AI and Machine Learning at UniCesumar, since March 2026. A bachelor’s in Computer Science at Grupo Anchieta, from February 2022 to December 2025. A technical degree in Systems Analysis and Development at ETEC in 2021, at ETECVAV in Jundiaí.",
   },
   experience: {
-    pt: "Hoje ele está na Hook Digital, desde julho de 2025, como engenheiro de software: integrações Node.js com HubSpot, SQL e IA aplicada nesses fluxos. Antes, estagiou como front-end na Agência Inbound, de fevereiro de 2023 a agosto de 2024.",
-    en: "Today he is at Hook Digital, since July 2025, as a software engineer: Node.js integrations with HubSpot, SQL, and applied AI in those flows. Before that he interned as a front-end developer at Agência Inbound, from February 2023 to August 2024.",
+    pt: "Hoje ele é AI Forward Deployed Engineer na Hook Digital, onde entrou em julho de 2025 como Engenheiro de Software I. Antes, estagiou como front-end na Epigene DNA Experts, de agosto de 2024 a fevereiro de 2025, e na Agência Inbound, de fevereiro de 2023 a agosto de 2024.",
+    en: "Today he is an AI Forward Deployed Engineer at Hook Digital, which he joined in July 2025 as Software Engineer I. Before that he interned as a front-end developer at Epigene DNA Experts, from August 2024 to February 2025, and at Agência Inbound, from February 2023 to August 2024.",
   },
   projects: {
     pt: "Na página estão a NINA, o SaaS de automação de WhatsApp e conteúdo para afiliados; a Sinzu Integrative, landing page multilíngue de osteopatia; e o Site Radar, que prospecta leads pela API do Google Maps. No GitHub público também está o Whale-APP, um agente de busca de músicas no Spotify.",
@@ -173,5 +190,5 @@ export function groundedReply(locale: Locale, question: string): GuideAnswer {
     };
   }
 
-  return { section: best.section, reply: replies[best.id][locale] };
+  return { section: best.section, reply: replies[best.id][locale], resume: asksForResume(question) };
 }

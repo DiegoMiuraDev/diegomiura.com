@@ -38,6 +38,7 @@ export const copy = {
     },
     ctaPrimary: { pt: "Ver projetos", en: "See projects" },
     ctaSecondary: { pt: "Falar comigo", en: "Talk to me" },
+    ctaResume: { pt: "Baixar currículo", en: "Download résumé" },
   },
   about: {
     eyebrow: { pt: "Sobre", en: "About" },
@@ -209,23 +210,46 @@ export const copy = {
       {
         when: { pt: "Jul 2025 — hoje", en: "Jul 2025 — present" },
         kind: { pt: "Trabalho", en: "Work" },
-        title: { pt: "Hook Digital", en: "Hook Digital" },
+        title: { pt: "Hook Digital (Agência Inbound)", en: "Hook Digital (Agência Inbound)" },
         role: {
-          pt: "Engenheiro de software · Tempo integral · São Paulo (remoto)",
-          en: "Software engineer · Full-time · São Paulo (remote)",
+          pt: "AI Forward Deployed Engineer · São Paulo, SP",
+          en: "AI Forward Deployed Engineer · São Paulo, SP",
         },
         bullets: {
           pt: [
-            "Integrações em Node.js entre sistemas externos e o HubSpot, com sincronização contínua de dados para múltiplos clientes da Hook Digital.",
-            "Consultas complexas em PostgreSQL e MySQL para extração e processamento, com foco em integridade das informações no CRM.",
-            "Propriedades customizadas, workflows e Custom Objects no HubSpot para automatizar processos de vendas e marketing.",
-            "IA generativa na arquitetura dessas integrações, com prompts e agentes que orientam implementações mais seguras.",
+            "AI Forward Deployed Engineer (dez/2026 – presente), Engenheiro de Software II (jul/2026 – dez/2026) e Engenheiro de Software I (jul/2025 – jul/2026).",
+            "Atuo na arquitetura e na execução de integrações de API, em agência parceira Elite da HubSpot.",
+            "Desenvolvo e mantenho fluxos de automação no n8n, conectando sistemas para unificar dados e apoiar marketing e vendas.",
+            "Responsável pelo desenvolvimento, evolução e manutenção do agente de IA proprietário da agência, em Python.",
+            "Traduzo dores em escopo técnico: sentar com áreas de negócio e TI do cliente para transformar demandas amplas (ex.: \"automatizar análise jurídica\" ou \"reduzir tempo de atendimento\") em casos de uso viáveis.",
+            "Defino métricas de sucesso (KPIs): estabelecer desde o início o que significa funcionar bem — seja acurácia, latência máxima, redução de custo ou taxa de resolução sem intervenção humana.",
+            "Desenho arquitetura ponta a ponta: mapear onde a IA entra no fluxo existente do cliente, considerando restrições de rede, privacidade e orçamento.",
           ],
           en: [
-            "Node.js integrations between external systems and HubSpot, keeping data in continuous sync for multiple Hook Digital clients.",
-            "Complex PostgreSQL and MySQL queries for extraction and processing, with a focus on CRM data integrity.",
-            "Custom properties, workflows, and Custom Objects in HubSpot to automate sales and marketing processes.",
-            "Generative AI in the architecture of those integrations, with prompts and agents that steer safer implementations.",
+            "AI Forward Deployed Engineer (Dec 2026 – present), Software Engineer II (Jul 2026 – Dec 2026), and Software Engineer I (Jul 2025 – Jul 2026).",
+            "I architect and deliver API integrations at an Elite HubSpot partner agency.",
+            "I build and maintain automation flows in n8n, connecting systems to unify data and support marketing and sales.",
+            "Responsible for developing, evolving, and maintaining the agency's proprietary AI agent, in Python.",
+            "I turn pain points into technical scope: sitting with the client's business and IT teams to turn broad demands (e.g. \"automate legal analysis\" or \"cut response time\") into viable use cases.",
+            "I define success metrics (KPIs): setting from day one what working well means — accuracy, maximum latency, cost reduction, or resolution rate without human intervention.",
+            "I design end-to-end architecture: mapping where AI fits into the client's existing flow, considering network, privacy, and budget constraints.",
+          ],
+        },
+      },
+      {
+        when: { pt: "Ago 2024 — Fev 2025", en: "Aug 2024 — Feb 2025" },
+        kind: { pt: "Estágio", en: "Internship" },
+        title: { pt: "Epigene DNA Experts", en: "Epigene DNA Experts" },
+        role: {
+          pt: "Estagiário de Desenvolvimento Front-end · São Paulo, SP",
+          en: "Front-end Development Intern · São Paulo, SP",
+        },
+        bullets: {
+          pt: [
+            "Desenvolvimento e otimização de um sistema com agentes de inteligência artificial voltados para consultas epigenéticas e extração de dados para melhoria contínua de saúde.",
+          ],
+          en: [
+            "Built and optimized a system with AI agents for epigenetic consultations and data extraction for continuous health improvement.",
           ],
         },
       },
@@ -234,17 +258,19 @@ export const copy = {
         kind: { pt: "Estágio", en: "Internship" },
         title: { pt: "Agência Inbound", en: "Agência Inbound" },
         role: {
-          pt: "Front-end developer · Atibaia, SP (remoto)",
-          en: "Front-end developer · Atibaia, SP (remote)",
+          pt: "Estagiário de Desenvolvimento Front-end · São Paulo, SP",
+          en: "Front-end Development Intern · São Paulo, SP",
         },
         bullets: {
           pt: [
-            "Templates responsivos e módulos customizados em HubL, HTML, CSS e JavaScript, com landing pages otimizadas para conversão.",
-            "Interfaces mobile-first, com ganho nas taxas de conversão de leads no ecossistema dos clientes.",
+            "Desenvolvi templates, módulos e landing pages com HubL, HTML, CSS e JavaScript.",
+            "Ajustei interfaces responsivas para melhorar a conversão de leads no ambiente dos clientes.",
+            "Colaborei em interfaces para exibir dados integrados de forma clara para as equipes de vendas e marketing.",
           ],
           en: [
-            "Responsive templates and custom modules in HubL, HTML, CSS, and JavaScript, shipping conversion-focused landing pages.",
-            "Mobile-first interfaces that lifted lead conversion rates across client ecosystems.",
+            "Built templates, modules, and landing pages with HubL, HTML, CSS, and JavaScript.",
+            "Tuned responsive interfaces to improve lead conversion in client environments.",
+            "Collaborated on interfaces that present integrated data clearly to sales and marketing teams.",
           ],
         },
       },
@@ -352,6 +378,11 @@ export const copy = {
       en: "Couldn’t answer just now. Try again.",
     },
     retry: { pt: "Tentar de novo", en: "Try again" },
+    resumeOffer: { pt: "Quer baixar o currículo dele?", en: "Want to download his résumé?" },
+    resumeYes: { pt: "Sim, quero", en: "Yes, please" },
+    resumeNo: { pt: "Agora não", en: "Not now" },
+    resumeHere: { pt: "Aqui está o currículo do Diego.", en: "Here's Diego's résumé." },
+    resumeDownload: { pt: "Baixar currículo (PDF)", en: "Download résumé (PDF)" },
     suggestions: [
       {
         pt: "No que você trabalha hoje?",
@@ -359,6 +390,7 @@ export const copy = {
       },
       { pt: "Me conta da NINA", en: "Tell me about NINA" },
       { pt: "Qual a sua formação?", en: "What’s your education?" },
+      { pt: "E o currículo dele?", en: "What about his résumé?" },
     ],
   },
   footer: {
