@@ -1,8 +1,12 @@
 .hero {
+  min-height: 100svh;
+}
+
+.inner {
   position: relative;
+  z-index: 1;
   min-height: 100svh;
   padding: clamp(5.5rem, 12vh, 7.5rem) var(--pad) clamp(3.5rem, 9vh, 6rem);
-  overflow: clip;
 }
 
 .grid {
@@ -29,11 +33,11 @@
   gap: 0.55rem;
   padding: 0.35rem 0.95rem 0.35rem 0.4rem;
   border-radius: var(--radius-pill);
-  background: var(--glass-bg);
-  box-shadow: var(--glass-edge), 0 6px 18px -8px rgba(18, 38, 74, 0.2);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  color: var(--ink-2);
+  background: rgba(5, 7, 10, 0.48);
+  box-shadow: inset 0 0 0 1px rgba(107, 168, 232, 0.28);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #cfe0f5;
   font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -56,10 +60,10 @@
     linear-gradient(
       105deg,
       rgba(255, 255, 255, 0) 40%,
-      rgba(214, 226, 244, 0.95) 50%,
+      rgba(207, 224, 245, 0.95) 50%,
       rgba(255, 255, 255, 0) 60%
     ),
-    linear-gradient(180deg, #1d1d1f 0%, #1d1d1f 42%, #50515a 100%);
+    linear-gradient(180deg, #ffffff 0%, #ffffff 42%, #cfe0f5 100%);
   background-size: 280% 100%, 100% 100%;
   background-position: var(--sheen) 0, 0 0;
   background-repeat: no-repeat;
@@ -71,7 +75,7 @@
 .headline {
   --lh: 1.12;
   margin-top: clamp(0.9rem, 2vh, 1.3rem);
-  color: var(--ink);
+  color: #cfe0f5;
   font-size: clamp(1.55rem, 3.6vw, 2.65rem);
   font-weight: 600;
   letter-spacing: -0.035em;
@@ -79,17 +83,17 @@
 }
 
 .lead {
-  color: var(--muted);
+  color: rgba(207, 224, 245, 0.72);
 }
 
 .word {
-  color: var(--ink);
+  color: #ffffff;
 }
 
 .support {
   margin-top: 1.2rem;
   max-width: 32rem;
-  color: var(--muted);
+  color: #8aa4c2;
   font-size: clamp(1.02rem, 1.5vw, 1.2rem);
   line-height: 1.5;
   letter-spacing: -0.012em;
@@ -104,6 +108,23 @@
   margin-top: clamp(1.5rem, 3.5vh, 2.1rem);
 }
 
+.cta {
+  background: #6ba8e8;
+  color: #05070a;
+}
+
+.cta:hover {
+  background: #8eb6e0;
+}
+
+.link {
+  color: #cfe0f5;
+}
+
+.link:hover {
+  color: #ffffff;
+}
+
 .stage {
   position: relative;
   display: grid;
@@ -116,10 +137,12 @@
 }
 
 .caption {
-  color: var(--muted-2);
+  color: rgba(138, 164, 194, 0.92);
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: -0.01em;
+  text-align: center;
+  max-width: 18rem;
 }
 
 @media (min-width: 900px) {
@@ -137,7 +160,7 @@
 }
 
 @media (max-width: 899px) {
-  .hero {
+  .inner {
     padding-top: clamp(4.5rem, 10vh, 6rem);
     padding-bottom: calc(6rem + env(safe-area-inset-bottom));
   }

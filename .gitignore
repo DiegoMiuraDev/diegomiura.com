@@ -19,6 +19,9 @@ dist-ssr
 .env.*
 !.env.example
 
+# Built from knowledge/ by npm run knowledge
+server/knowledge.generated.ts
+
 # Local screenshot tooling
 .shots/
 

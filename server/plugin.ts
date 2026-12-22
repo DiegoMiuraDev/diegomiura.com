@@ -1,4 +1,6 @@
+import { execFile } from "node:child_process";
 import type { IncomingMessage, ServerResponse } from "node:http";
+import path from "node:path";
 import type { Plugin } from "vite";
 import { agentEnvFrom, allowRequest, answerChat, type AgentEnv } from "./chat.ts";
 
@@ -97,6 +99,14 @@ export function portfolioAgentPlugin(env: Record<string, string>): Plugin {
     name: "portfolio-agent",
     configureServer(server) {
       server.middlewares.use((req, res, next) => onChat(agentEnv, req, res, next));
+
+      const knowledgeDir = path.join(server.config.root, "knowledge");
+      server.watcher.add(knowledgeDir);
+      server.watcher.on("all", (_event, file) => {        if (!file.startsWith(knowledgeDir) || !file.endsWith(".md")) return;
+        execFile(process.execPath, [path.join(server.config.root, "scripts/build-knowledge.mjs")], (error) => {
+          if (error) server.config.logger.error(`knowledge: ${error.message}`);
+        });
+      });
     },
     configurePreviewServer(server) {
       server.middlewares.use((req, res, next) => onChat(agentEnv, req, res, next));

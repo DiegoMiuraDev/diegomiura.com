@@ -3,6 +3,7 @@ import { t } from "../../i18n/copy";
 import { ease, gsap, useIntro, useMotion } from "../../motion";
 import { Character } from "../Character";
 import { Icon } from "../Icon";
+import { TopografiaStage } from "../TopografiaStage";
 import { WordSwap } from "../WordSwap";
 import styles from "./Hero.module.css";
 
@@ -24,46 +25,48 @@ export function Hero() {
   });
 
   return (
-    <section id="top" className={styles.hero}>
-      <div className={styles.grid}>
-        <div className={styles.content} ref={contentRef}>
-          <p className={styles.chip} data-intro>
-            <span className={`orb-mark ${styles.chipMark}`} aria-hidden />
-            {t(c.hero.eyebrow, locale)}
-          </p>
+    <TopografiaStage className={styles.hero}>
+      <section id="top" className={styles.inner}>
+        <div className={styles.grid}>
+          <div className={styles.content} ref={contentRef}>
+            <p className={styles.chip} data-intro>
+              <span className={`orb-mark ${styles.chipMark}`} aria-hidden />
+              {t(c.hero.eyebrow, locale)}
+            </p>
 
-          <h1 className={styles.brand} ref={brandRef} data-intro="lead">
-            {t(c.hero.brand, locale)}
-          </h1>
+            <h1 className={styles.brand} ref={brandRef} data-intro="lead">
+              {t(c.hero.brand, locale)}
+            </h1>
 
-          <p className={styles.headline} data-intro>
-            <span className="sr-only">{spoken}</span>
-            <span aria-hidden>
-              <span className={styles.lead}>{lead}</span>{" "}
-              <WordSwap key={locale} words={words} className={styles.word} />
-            </span>
-          </p>
+            <p className={styles.headline} data-intro>
+              <span className="sr-only">{spoken}</span>
+              <span aria-hidden>
+                <span className={styles.lead}>{lead}</span>{" "}
+                <WordSwap key={locale} words={words} className={styles.word} />
+              </span>
+            </p>
 
-          <p className={styles.support} data-intro>
-            {t(c.hero.support, locale)}
-          </p>
+            <p className={styles.support} data-intro>
+              {t(c.hero.support, locale)}
+            </p>
 
-          <div className={styles.actions} data-intro>
-            <a className="btn-primary" href="#projects">
-              {t(c.hero.ctaPrimary, locale)}
-            </a>
-            <a className="btn-link" href="#contact">
-              {t(c.hero.ctaSecondary, locale)}
-              <Icon name="chevron" />
-            </a>
+            <div className={styles.actions} data-intro>
+              <a className={`btn-primary ${styles.cta}`} href="#projects">
+                {t(c.hero.ctaPrimary, locale)}
+              </a>
+              <a className={`btn-link ${styles.link}`} href="#contact">
+                {t(c.hero.ctaSecondary, locale)}
+                <Icon name="chevron" />
+              </a>
+            </div>
+          </div>
+
+          <div className={styles.stage} aria-hidden>
+            <Character className={styles.character} interactive delay={0.15} />
+            <p className={styles.caption}>{t(c.guide.title, locale)}</p>
           </div>
         </div>
-
-        <div className={styles.stage} aria-hidden>
-          <Character className={styles.character} interactive delay={0.15} />
-          <p className={styles.caption}>{t(c.guide.title, locale)}</p>
-        </div>
-      </div>
-    </section>
+      </section>
+    </TopografiaStage>
   );
 }
